@@ -1,0 +1,12 @@
+{
+  "_comment": "case-anchor baseline for merkle 三链 benchmark；由 merkle_bench.ts 首次运行生成或由人工维护。",
+  "schema_version": "1.0",
+  "n_records": 1000,
+  "build_ms": 25.0,
+  "generated_at": "2026-06-29T12:00:00.000Z",
+  "_notes": [
+    "本文件作为三链 Merkle 构建的 baseline 参照。",
+    "当本轮 build_ms 偏离 baseline ±50% 时，应在 bench.json 中标注并解释（库版本 / Node 版本 / CPU 抖动）。",
+    "case-anchor baseline 与 round_001 case-anchor 项目对齐（同规模同算法）。"
+  ]
+}

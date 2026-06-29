@@ -1,0 +1,14 @@
+[INFO] 中心服务启动 (Fastify :3000) — 占位（无 docker 时仅校验种子与 e2e）
+[INFO] 6 家成员医院 agent 已连接 (mock) — 占位（adapter_type 分布至少 3 种）
+[INFO] seed/sample_events.jsonl 已存在（     600 行）
+[DEMO] M8 一键 demo 编排开始
+[DEMO] seed ok: events=600 条（≥500 要求：通过） members=6
+[DEMO] running center e2e (vitest): npx vitest run tests/integration/e2e_demo.test.ts
+[DEMO] running agent e2e (pytest): python3 -m pytest -q tests/integration/test_agent_e2e.py
+[DEMO] exported inspection pack → /Users/kamini/Desktop/RUN/Agent-CFRS/projects/round_005_20260629_195057/antibiotic-rule-fleet/reports/inspection-sample/v2026.27
+[DEMO] DEMO 完成 · center_rc=0 agent_rc=0
+[INFO] 规则包 v2026.27 双签核完成 — 占位（验签链路在 e2e 中覆盖）
+[INFO] MQTT 投递完成：6/6 已 ack (>=95% 阈值) — 占位（happy 路径 e2e 验证）
+[INFO] DDD 指标更新：使用率 28.4% / 抗菌药使用强度 42.1 — 占位
+[INFO] 飞检报告导出：reports/inspection-sample/v2026.27/summary.json
+[OK] 一键 demo 完成

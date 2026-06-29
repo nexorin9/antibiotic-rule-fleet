@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "arb": "https://arb.example/schema/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "arb:inspection-pack:v2026.27",
+  "@type": "arb:InspectionPack",
+  "rule_package_version": "v2026.27",
+  "audit_root": "<EXAMPLE_MERKLE_AUDIT_ROOT>",
+  "_doc": "JSON-LD 占位；真实文件由 apps/center/src/domain/inspection-pack.ts 生成。"
+}

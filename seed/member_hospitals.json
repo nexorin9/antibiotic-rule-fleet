@@ -1,0 +1,85 @@
+{
+  "_doc": "医联体成员医院清单（占位示例）。hospital_id / name 均为占位，禁止替换为真实机构代码或名称；adapter_type / channel_priority 用于编排时路由。",
+  "schema_version": "v2026.10",
+  "consortium_id": "EXAMPLE_CONSORTIUM_001",
+  "members": [
+    {
+      "hospital_id": "H001",
+      "name": "示例县医院（牵头医院）",
+      "tier_role": "lead",
+      "adapter_type": "mock_his",
+      "channel_priority": [
+        "mqtt",
+        "https",
+        "satellite_mock",
+        "offline_usb"
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "hospital_id": "H002",
+      "name": "示例县中医院",
+      "tier_role": "member",
+      "adapter_type": "hl7_v2",
+      "channel_priority": [
+        "mqtt",
+        "https",
+        "satellite_mock",
+        "offline_usb"
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "hospital_id": "H003",
+      "name": "示例县第二人民医院",
+      "tier_role": "member",
+      "adapter_type": "fhir_r4",
+      "channel_priority": [
+        "mqtt",
+        "https",
+        "satellite_mock",
+        "offline_usb"
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "hospital_id": "H004",
+      "name": "示例区中心卫生院",
+      "tier_role": "member",
+      "adapter_type": "sql_view",
+      "channel_priority": [
+        "https",
+        "satellite_mock",
+        "offline_usb",
+        "mqtt"
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "hospital_id": "H005",
+      "name": "示例社区卫生服务中心 A",
+      "tier_role": "member",
+      "adapter_type": "mock_his",
+      "channel_priority": [
+        "mqtt",
+        "https",
+        "satellite_mock",
+        "offline_usb"
+      ],
+      "timezone": "Asia/Shanghai"
+    },
+    {
+      "hospital_id": "H006",
+      "name": "示例社区卫生服务中心 B",
+      "tier_role": "member",
+      "adapter_type": "mock_his",
+      "channel_priority": [
+        "satellite_mock",
+        "mqtt",
+        "https",
+        "offline_usb"
+      ],
+      "timezone": "Asia/Shanghai"
+    }
+  ]
+}

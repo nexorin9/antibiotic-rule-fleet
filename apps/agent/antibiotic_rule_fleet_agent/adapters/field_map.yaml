@@ -1,0 +1,39 @@
+# HL7 v2 → 项目级 OrderEvent 字段映射配置
+# ---------------------------------------------------------------------------
+# 段编号采用 HL7 v2 1-based 编号；段不存在或字段为空时 Adapter 跳过该字段。
+# 任何 Adapter 重新部署时可改本文件；schema_version + version 字段
+# 便于 M3 · 字段映射版本化（Task #23）做兼容性校验。
+#
+# 占位医院 / 占位通用名（无真实住院号 / 批号 / 药名）。
+# ---------------------------------------------------------------------------
+schema_version: "1.0.0"
+version: "1.0.0"
+description: "国卫办医发〔2017〕10 号占位映射（HL7 v2 段.字段 → OrderEvent 字段）"
+# Adapter 自身的字段映射版本（与 center 端 adapter-compat.ts 联动使用）
+adapter_field_map_version: "1.0.0"
+# 字段映射表：左 = OrderEvent 字段名；右 = HL7 v2 "段.字段编号"
+field_map:
+  order_id: "ORC.2"            # Placer Order Number
+  patient_pseudo_id: "PID.3"   # Patient Identifier List（脱敏占位）
+  atc_code: "RXE.2"            # Give Code（ATC5 占位）
+  prescriber_qual: "ORC.12"    # Ordering Provider（资质码归一）
+  order_ts: "ORC.9"            # Date/Time of Transaction
+  dose: "RXE.3"                # Give Amount - Minimum（剂量占位）
+  route: "RXE.6"               # Administration Site / 给药途径
+# 可选：回退映射（当主映射字段缺失时尝试）
+fallback_field_map:
+  order_id:
+    - "ORC.3"                  # Filler Order Number
+  patient_pseudo_id:
+    - "PID.4"                  # Alternate Patient ID
+  atc_code:
+    - "RXE.1"                  # Give Code - 前置
+  prescriber_qual:
+    - "RXE.13"                 # Ordering Provider's DEA Number / 资质备选
+  order_ts:
+    - "ORC.15"                 # Order Effective Date/Time
+# MLLP 回 ACK 的段名（生成 ACK 时按 MSH/MSA 头模板拼接）
+ack_segment_codes:
+  accept: "AA"   # Application Accept
+  error: "AE"    # Application Error
+  reject: "AR"   # Application Reject

@@ -1,0 +1,118 @@
+version: "3.9"
+
+# 医联体抗菌药规则协同管控平台 · docker-compose 骨架
+# 服务清单：mosquitto (MQTT broker) / postgres / center-api (Fastify) / center-web (React) / agent (Python daemon ×N)
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: arb-mosquitto
+    ports:
+      - "1883:1883"   # MQTT (plain, dev)
+      - "8883:8883"   # MQTT over TLS (mTLS in production)
+    volumes:
+      - ./docker/mosquitto/conf:/mosquitto/config
+      - ./docker/mosquitto/certs:/mosquitto/certs
+      # Task #19: 挂载设备证书目录（中心签发的 SM2 设备证书 PEM）
+      - ./data/device_certs:/mosquitto/certs/device_certs:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "localhost", "-t", "$SYS/health", "-m", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+    container_name: arb-postgres
+    environment:
+      POSTGRES_USER: arb
+      POSTGRES_PASSWORD: arb
+      POSTGRES_DB: antibiotic_rule_fleet
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./apps/center/src/infra/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arb -d antibiotic_rule_fleet"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  center-api:
+    build:
+      context: ./apps/center
+      dockerfile: Dockerfile
+    container_name: arb-center-api
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: postgresql://arb:arb@postgres:5432/antibiotic_rule_fleet
+      MQTT_BROKER_URL: mqtts://mosquitto:8883
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-me}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      # Task #19: 设备证书目录（中心 API 启动时 ensureSelfSignedCA + loadCertsFromDir）
+      DEVICE_CERT_DIR: /var/lib/arf-device-certs
+      DEVICE_CERT_CA_PATH: /var/lib/arf-device-certs/arf-ca.pem
+    volumes:
+      # Task #19: 中心 API 持久化设备证书 + 自签 CA
+      - device_certs:/var/lib/arb-device-certs
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  center-web:
+    build:
+      context: ./apps/center/src/web
+      dockerfile: Dockerfile
+    container_name: arb-center-web
+    depends_on:
+      - center-api
+    ports:
+      - "5173:5173"
+    restart: unless-stopped
+
+  agent:
+    image: python:3.11-slim
+    container_name: arb-agent
+    depends_on:
+      - mosquitto
+      - center-api
+    environment:
+      CENTER_API_URL: http://center-api:3000
+      MQTT_BROKER_URL: mqtts://mosquitto:8883
+      HOSPITAL_ID: ${HOSPITAL_ID:-H001}
+      ADAPTER_TYPE: ${ADAPTER_TYPE:-mock_his}
+      # Task #19: agent 端挂载自己的设备证书
+      DEVICE_CERT_PATH: /var/lib/arb-device-certs/${HOSPITAL_ID:-H001}.pem
+      DEVICE_CERT_CA_PATH: /var/lib/arb-device-certs/arf-ca.pem
+    volumes:
+      - ./apps/agent:/app
+      - ./seed:/seed
+      - agent_data:/var/lib/arb-agent
+      # Task #19: agent 共享设备证书目录（只读）
+      - device_certs:/var/lib/arb-device-certs:ro
+    working_dir: /app
+    command: ["python", "-m", "antibiotic_rule_fleet_agent"]
+    restart: unless-stopped
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
+  postgres_data:
+  agent_data:
+  # Task #19: 设备证书持久化卷（中心 API 写入；agent 只读挂载）
+  device_certs:

@@ -1,0 +1,340 @@
+{
+  "_doc": "ATC5 → DDD 映射占位表（对齐国卫办医发〔2017〕10 号与 WHO ATC/DDD Index 2026 占位）。所有 ATC5 编码、药品通用名、DDD 值均为占位示例，禁止替换为真实商品名、批号、效期或患者标识；真实 DDD 值以国家发布版本为准。",
+  "ddd_table_versions": [
+    "v2025.18",
+    "v2026.27"
+  ],
+  "current_version": "v2026.27",
+  "maps": {
+    "v2025.18": {
+      "_note": "v2025.18 占位口径：示例 20 条 ATC5 编码 → DDD 值（单位 g/DDD 或 U/DDD）。",
+      "records": [
+        {
+          "atc5": "J01AA01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_001>",
+          "tier": "non_restricted",
+          "ddd_value": 1.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.5
+        },
+        {
+          "atc5": "J01CA01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_002>",
+          "tier": "non_restricted",
+          "ddd_value": 2.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 3.0
+        },
+        {
+          "atc5": "J01CA04",
+          "generic_name_placeholder": "<EXAMPLE_ATC_003>",
+          "tier": "non_restricted",
+          "ddd_value": 3.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 4.5
+        },
+        {
+          "atc5": "J01CE01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_004>",
+          "tier": "non_restricted",
+          "ddd_value": 3.6,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 5.4
+        },
+        {
+          "atc5": "J01CF02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_005>",
+          "tier": "restricted",
+          "ddd_value": 2.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 3.0
+        },
+        {
+          "atc5": "J01CR02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_006>",
+          "tier": "restricted",
+          "ddd_value": 6.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 9.0
+        },
+        {
+          "atc5": "J01DB01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_007>",
+          "tier": "non_restricted",
+          "ddd_value": 4.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 6.0
+        },
+        {
+          "atc5": "J01DC02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_008>",
+          "tier": "non_restricted",
+          "ddd_value": 3.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 4.5
+        },
+        {
+          "atc5": "J01DD01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_009>",
+          "tier": "restricted",
+          "ddd_value": 4.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 6.0
+        },
+        {
+          "atc5": "J01DD02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_010>",
+          "tier": "restricted",
+          "ddd_value": 4.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 6.0
+        },
+        {
+          "atc5": "J01DE01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_011>",
+          "tier": "restricted",
+          "ddd_value": 4.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 6.0
+        },
+        {
+          "atc5": "J01DH02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_012>",
+          "tier": "special",
+          "ddd_value": 1.5,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 2.25
+        },
+        {
+          "atc5": "J01DH03",
+          "generic_name_placeholder": "<EXAMPLE_ATC_013>",
+          "tier": "special",
+          "ddd_value": 0.6,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 0.9
+        },
+        {
+          "atc5": "J01DI01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_014>",
+          "tier": "special",
+          "ddd_value": 0.4,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 0.6
+        },
+        {
+          "atc5": "J01EA01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_015>",
+          "tier": "non_restricted",
+          "ddd_value": 1.2,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.8
+        },
+        {
+          "atc5": "J01EB01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_016>",
+          "tier": "non_restricted",
+          "ddd_value": 1.2,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.8
+        },
+        {
+          "atc5": "J01FA01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_017>",
+          "tier": "non_restricted",
+          "ddd_value": 1.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.5
+        },
+        {
+          "atc5": "J01FA09",
+          "generic_name_placeholder": "<EXAMPLE_ATC_018>",
+          "tier": "non_restricted",
+          "ddd_value": 0.5,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 0.75
+        },
+        {
+          "atc5": "J01FF01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_019>",
+          "tier": "restricted",
+          "ddd_value": 1.4,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 2.1
+        },
+        {
+          "atc5": "J01GB01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_020>",
+          "tier": "restricted",
+          "ddd_value": 1.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.5
+        }
+      ]
+    },
+    "v2026.27": {
+      "_note": "v2026.27 占位口径：相对 v2025.18 调整 ≥5% 的条目以演示口径版本对比。",
+      "records": [
+        {
+          "atc5": "J01AA01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_001>",
+          "tier": "non_restricted",
+          "ddd_value": 1.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.5
+        },
+        {
+          "atc5": "J01CA01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_002>",
+          "tier": "non_restricted",
+          "ddd_value": 2.1,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 3.0
+        },
+        {
+          "atc5": "J01CA04",
+          "generic_name_placeholder": "<EXAMPLE_ATC_003>",
+          "tier": "non_restricted",
+          "ddd_value": 3.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 4.5
+        },
+        {
+          "atc5": "J01CE01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_004>",
+          "tier": "non_restricted",
+          "ddd_value": 3.6,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 5.4
+        },
+        {
+          "atc5": "J01CF02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_005>",
+          "tier": "restricted",
+          "ddd_value": 2.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 3.0
+        },
+        {
+          "atc5": "J01CR02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_006>",
+          "tier": "restricted",
+          "ddd_value": 6.6,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 9.0
+        },
+        {
+          "atc5": "J01DB01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_007>",
+          "tier": "non_restricted",
+          "ddd_value": 4.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 6.0
+        },
+        {
+          "atc5": "J01DC02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_008>",
+          "tier": "non_restricted",
+          "ddd_value": 3.2,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 4.5
+        },
+        {
+          "atc5": "J01DD01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_009>",
+          "tier": "restricted",
+          "ddd_value": 4.2,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 6.0
+        },
+        {
+          "atc5": "J01DD02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_010>",
+          "tier": "restricted",
+          "ddd_value": 4.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 6.0
+        },
+        {
+          "atc5": "J01DE01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_011>",
+          "tier": "restricted",
+          "ddd_value": 4.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 6.0
+        },
+        {
+          "atc5": "J01DH02",
+          "generic_name_placeholder": "<EXAMPLE_ATC_012>",
+          "tier": "special",
+          "ddd_value": 1.5,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 2.25
+        },
+        {
+          "atc5": "J01DH03",
+          "generic_name_placeholder": "<EXAMPLE_ATC_013>",
+          "tier": "special",
+          "ddd_value": 0.65,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 0.9
+        },
+        {
+          "atc5": "J01DI01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_014>",
+          "tier": "special",
+          "ddd_value": 0.4,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 0.6
+        },
+        {
+          "atc5": "J01EA01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_015>",
+          "tier": "non_restricted",
+          "ddd_value": 1.2,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.8
+        },
+        {
+          "atc5": "J01EB01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_016>",
+          "tier": "non_restricted",
+          "ddd_value": 1.2,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.8
+        },
+        {
+          "atc5": "J01FA01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_017>",
+          "tier": "non_restricted",
+          "ddd_value": 1.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.5
+        },
+        {
+          "atc5": "J01FA09",
+          "generic_name_placeholder": "<EXAMPLE_ATC_018>",
+          "tier": "non_restricted",
+          "ddd_value": 0.5,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 0.75
+        },
+        {
+          "atc5": "J01FF01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_019>",
+          "tier": "restricted",
+          "ddd_value": 1.5,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 2.1
+        },
+        {
+          "atc5": "J01GB01",
+          "generic_name_placeholder": "<EXAMPLE_ATC_020>",
+          "tier": "restricted",
+          "ddd_value": 1.0,
+          "ddd_unit": "g",
+          "grams_per_unit_day": 1.5
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "_doc": "国卫办医发〔2017〕10 号《抗菌药物临床应用分级管理目录》占位模板。所有 ATC5 编码与药品通用名为占位示例，禁止替换为真实商品名、批号、效期或患者标识。本模板仅作为 build_rule_package 的种子输入，由牵头医院药学委员会在配置台复核后引用。",
+  "template_ref": "guo-wei-ban-yi-fa-2017-10",
+  "schema_version": "v2026.10",
+  "tiers": [
+    {
+      "tier": "non_restricted",
+      "label_zh": "非限制使用",
+      "description": "临床医师可根据诊断与患者情况合理选用的一线抗菌药。",
+      "min_qual_required": "resident",
+      "min_qual_label_zh": "住院医师及以上"
+    },
+    {
+      "tier": "restricted",
+      "label_zh": "限制使用",
+      "description": "严重感染、免疫低下或一线治疗失败时使用；需主治及以上医师开具。",
+      "min_qual_required": "attending",
+      "min_qual_label_zh": "主治医师及以上"
+    },
+    {
+      "tier": "special",
+      "label_zh": "特殊使用",
+      "description": "二线特殊使用抗菌药或新上市品种，须由感染科专科医师会诊后开具；紧急情况下越级使用 24 小时内补办会诊。",
+      "min_qual_required": "infection_md",
+      "min_qual_label_zh": "感染科专科医师"
+    }
+  ],
+  "sample_entries": [
+    {
+      "_note": "占位 ATC5 + 占位通用名，仅用于校验 DSL 解析 / 三层目录 / 资格码逻辑；真实分级目录以国卫办医发〔2017〕10 号原文为准。",
+      "atc5": "J01CA00",
+      "generic_name": "<PLACEHOLDER_GENERIC_NAME_NON_RESTRICTED>",
+      "tier": "non_restricted",
+      "allowed_quals": [
+        "resident",
+        "attending",
+        "associate_chief",
+        "chief",
+        "infection_md"
+      ],
+      "notes": "占位条目 · 非限制级示例"
+    },
+    {
+      "_note": "占位 ATC5 + 占位通用名，仅用于 restricted 等级校验。",
+      "atc5": "J01DD00",
+      "generic_name": "<PLACEHOLDER_GENERIC_NAME_RESTRICTED>",
+      "tier": "restricted",
+      "allowed_quals": [
+        "attending",
+        "associate_chief",
+        "chief",
+        "infection_md"
+      ],
+      "notes": "占位条目 · 限制级示例"
+    },
+    {
+      "_note": "占位 ATC5 + 占位通用名，仅用于 special 等级校验。",
+      "atc5": "J01DH00",
+      "generic_name": "<PLACEHOLDER_GENERIC_NAME_SPECIAL>",
+      "tier": "special",
+      "allowed_quals": [
+        "infection_md"
+      ],
+      "notes": "占位条目 · 特殊级示例"
+    }
+  ],
+  "review_checklist": [
+    "确认三级目录覆盖院内当前在用抗菌药 ≥95%",
+    "复核 special 级条目是否需要扩展资格码集合",
+    "检查 DDD 表版本号（ddd_table_version）与集团统一定义一致",
+    "如使用卫星 mock 通道：确认卫星 NB-IoT 设备电池电量与流量包充足"
+  ]
+}

@@ -1,0 +1,62 @@
+[Unit]
+Description=antibiotic-rule-fleet · 医联体抗菌药规则边缘 agent 守护进程
+Documentation=https://github.com/chaosforge/antibiotic-rule-fleet
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+User=arf-agent
+Group=arf-agent
+
+# 入口（M4 守护进程 + 启动 SM3 自检）
+ExecStart=/usr/bin/python3 -m antibiotic_rule_fleet_agent \
+    --hospital-id ${ARF_HOSPITAL_ID} \
+    --center-host ${ARF_CENTER_HOST} \
+    --center-port ${ARF_CENTER_PORT} \
+    --cache-dir /var/lib/arf-agent/cache \
+    --queue-dir /var/lib/arf-agent/queue \
+    --interval-s 60 \
+    --flush-max-batch 100 \
+    --log-level INFO
+
+# 工作目录与运行时目录
+WorkingDirectory=/opt/antibiotic-rule-fleet/apps/agent
+RuntimeDirectory=arf-agent
+RuntimeDirectoryMode=0750
+StateDirectory=arf-agent
+LogsDirectory=arf-agent
+
+# 崩溃自动重启（Task #24 设计）
+Restart=always
+RestartSec=5s
+TimeoutStopSec=30
+KillMode=mixed
+KillSignal=SIGTERM
+
+# 优雅退出：SIGTERM → flush 离线队列后退出
+# （_install_signal_handlers 已在 AgentDaemon 中处理 SIGTERM/SIGINT）
+
+# 环境变量占位（由 /etc/arf-agent/arf-agent.env 注入）
+EnvironmentFile=-/etc/arf-agent/arf-agent.env
+
+# 资源限制
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# 安全沙箱（生产推荐开启）
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/arf-agent /var/log/arf-agent
+
+# 标准输出/错误 → journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=arf-agent
+
+[Install]
+WantedBy=multi-user.target

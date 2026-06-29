@@ -1,0 +1,191 @@
+version: "3.9"
+
+# antibiotic-rule-fleet · 集成测试专用编排（Task #41 · M8）
+#
+# 与 docker-compose.yml 的差异：
+#   - 复用中心 + 6 mock agent
+#   - 一次性 up，跑完测试即 down（不留后台进程）
+#   - healthcheck 放宽（CI 环境可能慢），timeout 拉到 120s
+#   - 集成测试脚本（tests/integration/run_e2e.sh）编排整体流程：
+#       docker compose -f docker-compose.test.yml up -d
+#       bash tests/integration/run_e2e.sh
+#       docker compose -f docker-compose.test.yml down -v
+#
+# 不强制在 CI 启用；本地开发与「4 路径 ≥12 集成测试」验证仍以 vitest + pytest 单元层为主。
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: arb-mosquitto-test
+    ports:
+      - "11883:1883"   # 避开生产 1883
+    volumes:
+      - ./docker/mosquitto/conf:/mosquitto/config
+      - ./docker/mosquitto/certs:/mosquitto/certs
+      - mosquitto_test_data:/mosquitto/data
+      - mosquitto_test_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "localhost", "-t", "$SYS/health", "-m", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: "no"
+
+  postgres:
+    image: postgres:16
+    container_name: arb-postgres-test
+    environment:
+      POSTGRES_USER: arb_test
+      POSTGRES_PASSWORD: arb_test
+      POSTGRES_DB: antibiotic_rule_fleet_test
+    ports:
+      - "15432:5432"
+    volumes:
+      - postgres_test_data:/var/lib/postgresql/data
+      - ./apps/center/src/infra/migrations:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arb_test -d antibiotic_rule_fleet_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: "no"
+
+  center-api:
+    build:
+      context: ./apps/center
+      dockerfile: Dockerfile
+    container_name: arb-center-api-test
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: postgresql://arb_test:arb_test@postgres:5432/antibiotic_rule_fleet_test
+      MQTT_BROKER_URL: mqtt://mosquitto:1883
+      JWT_SECRET: test-secret
+      LOG_LEVEL: warn
+      DEMO_MODE: "true"
+      INTEGRATION_TEST: "true"
+    ports:
+      - "13000:3000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: "no"
+
+  # 6 mock 院区 agent（H001-H006），每个独立 HOSPITAL_ID / ADAPTER_TYPE
+  agent-h001:
+    image: python:3.11-slim
+    container_name: arb-agent-h001-test
+    depends_on:
+      - center-api
+      - mosquitto
+    environment:
+      CENTER_API_URL: http://center-api:3000
+      MQTT_BROKER_URL: mqtt://mosquitto:1883
+      HOSPITAL_ID: H001
+      ADAPTER_TYPE: mock_his
+    volumes:
+      - ./apps/agent:/app
+      - ./seed:/seed
+    working_dir: /app
+    command: ["python", "-m", "antibiotic_rule_fleet_agent"]
+    restart: "no"
+
+  agent-h002:
+    image: python:3.11-slim
+    container_name: arb-agent-h002-test
+    depends_on:
+      - center-api
+      - mosquitto
+    environment:
+      CENTER_API_URL: http://center-api:3000
+      MQTT_BROKER_URL: mqtt://mosquitto:1883
+      HOSPITAL_ID: H002
+      ADAPTER_TYPE: hl7_v2
+    volumes:
+      - ./apps/agent:/app
+      - ./seed:/seed
+    working_dir: /app
+    command: ["python", "-m", "antibiotic_rule_fleet_agent"]
+    restart: "no"
+
+  agent-h003:
+    image: python:3.11-slim
+    container_name: arb-agent-h003-test
+    depends_on:
+      - center-api
+      - mosquitto
+    environment:
+      CENTER_API_URL: http://center-api:3000
+      MQTT_BROKER_URL: mqtt://mosquitto:1883
+      HOSPITAL_ID: H003
+      ADAPTER_TYPE: fhir_r4
+    volumes:
+      - ./apps/agent:/app
+      - ./seed:/seed
+    working_dir: /app
+    command: ["python", "-m", "antibiotic_rule_fleet_agent"]
+    restart: "no"
+
+  agent-h004:
+    image: python:3.11-slim
+    container_name: arb-agent-h004-test
+    depends_on:
+      - center-api
+      - mosquitto
+    environment:
+      CENTER_API_URL: http://center-api:3000
+      MQTT_BROKER_URL: mqtt://mosquitto:1883
+      HOSPITAL_ID: H004
+      ADAPTER_TYPE: sql_view
+    volumes:
+      - ./apps/agent:/app
+      - ./seed:/seed
+    working_dir: /app
+    command: ["python", "-m", "antibiotic_rule_fleet_agent"]
+    restart: "no"
+
+  agent-h005:
+    image: python:3.11-slim
+    container_name: arb-agent-h005-test
+    depends_on:
+      - center-api
+      - mosquitto
+    environment:
+      CENTER_API_URL: http://center-api:3000
+      MQTT_BROKER_URL: mqtt://mosquitto:1883
+      HOSPITAL_ID: H005
+      ADAPTER_TYPE: mock_his
+    volumes:
+      - ./apps/agent:/app
+      - ./seed:/seed
+    working_dir: /app
+    command: ["python", "-m", "antibiotic_rule_fleet_agent"]
+    restart: "no"
+
+  agent-h006:
+    image: python:3.11-slim
+    container_name: arb-agent-h006-test
+    depends_on:
+      - center-api
+      - mosquitto
+    environment:
+      CENTER_API_URL: http://center-api:3000
+      MQTT_BROKER_URL: mqtt://mosquitto:1883
+      HOSPITAL_ID: H006
+      ADAPTER_TYPE: mock_his
+    volumes:
+      - ./apps/agent:/app
+      - ./seed:/seed
+    working_dir: /app
+    command: ["python", "-m", "antibiotic_rule_fleet_agent"]
+    restart: "no"
+
+volumes:
+  mosquitto_test_data:
+  mosquitto_test_log:
+  postgres_test_data:

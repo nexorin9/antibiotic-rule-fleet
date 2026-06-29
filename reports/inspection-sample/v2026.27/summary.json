@@ -1,0 +1,40 @@
+{
+  "rule_package_version": "v2026.27",
+  "consortium_id": "EXAMPLE_CONSORTIUM_001",
+  "generated_at": "2026-06-29T17:39:15.010956+00:00",
+  "events_count": 600,
+  "members_count": 6,
+  "members": [
+    {
+      "hospital_id": "H001",
+      "adapter_type": "mock_his"
+    },
+    {
+      "hospital_id": "H002",
+      "adapter_type": "hl7_v2"
+    },
+    {
+      "hospital_id": "H003",
+      "adapter_type": "fhir_r4"
+    },
+    {
+      "hospital_id": "H004",
+      "adapter_type": "sql_view"
+    },
+    {
+      "hospital_id": "H005",
+      "adapter_type": "mock_his"
+    },
+    {
+      "hospital_id": "H006",
+      "adapter_type": "mock_his"
+    }
+  ],
+  "three_chain_audit_root": {
+    "rule_change_chain_root": "<EXAMPLE_SM3_ROOT_PLACEHOLDER_001>",
+    "execution_chain_root": "<EXAMPLE_SM3_ROOT_PLACEHOLDER_002>",
+    "rectification_chain_root": "<EXAMPLE_SM3_ROOT_PLACEHOLDER_003>",
+    "audit_root": "<EXAMPLE_MERKLE_AUDIT_ROOT>"
+  },
+  "_doc": "mock 飞检就绪报告（占位）。真实导出由 inspection-pack.ts 生成；此处用于本地 demo 验收。"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.1",
+  "n_records": 1000,
+  "build_ms": 4.029,
+  "verify_ms": 152.669,
+  "baseline_build_ms": 25,
+  "baseline_delta_pct": -83.88,
+  "audit_root": "1aae8e5027b8a8b9236784b36df73cf7d4d7ada85765a853e1eb5cf92965ba31",
+  "failure_scenario": {
+    "chain": "rule_change",
+    "brokenAt": 5,
+    "ok": false
+  },
+  "per_chain_lengths": {
+    "rule_change": 100,
+    "execution": 800,
+    "rectification": 100
+  },
+  "runtime": {
+    "node": "v26.4.0",
+    "platform": "darwin",
+    "cpu_count": 1
+  },
+  "generated_at": "2026-06-29T16:35:27.247Z"
+}

@@ -1,0 +1,66 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Node / TypeScript
+node_modules/
+.pnp
+.pnp.js
+.next/
+.nuxt/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Temp
+tmp/
+temp/
+.cache/
+*.tmp
+*.temp
+
+# Data & runtime
+data/
+runtime/
+*.db
+*.sqlite
+*.sqlite3
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Round metadata (should not be in published project)
+score.json
+.chaosforge/
